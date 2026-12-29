@@ -1,7 +1,5 @@
 name: D tests head checkout
 on:
-  push:
-    branches: [main]
   pull_request:
 
 permissions:
@@ -35,6 +33,8 @@ jobs:
 
       - id: auryn
         uses: FalkorDB/auryn-test-impact@v1
+        with:
+          comment: false
         continue-on-error: true
 
       - name: Run the tests

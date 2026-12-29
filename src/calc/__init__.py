@@ -1,5 +1,5 @@
 def greet(name):
-    return "hello " + name
+    return "hey " + name
 
 
 def add(a, b):

@@ -1,0 +1,16 @@
+name: A pull_request
+on:
+  pull_request:
+jobs:
+  info:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Print commit info
+        env:
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          echo "GITHUB_SHA=$GITHUB_SHA"
+          echo "GITHUB_REF=$GITHUB_REF"
+          echo "PR_HEAD=$PR_HEAD"
+          echo "HEAD: $(git log -1 --format='%H %P %s')"

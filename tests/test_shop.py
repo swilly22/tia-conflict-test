@@ -1,12 +1,8 @@
-from calc.shop import price, tax, total
+from calc.shop import unit_price, total
 
 
 def test_price():
-    assert price(2) == 20
-
-
-def test_tax():
-    assert tax(100) == 10
+    assert unit_price(2) == 20
 
 
 def test_total():

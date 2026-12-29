@@ -1,0 +1,47 @@
+name: D tests head checkout
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+  actions: write
+  pull-requests: write
+
+concurrency:
+  group: d-tests-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Print commit info
+        env:
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          echo "GITHUB_SHA=$GITHUB_SHA"
+          echo "GITHUB_REF=$GITHUB_REF"
+          echo "PR_HEAD=$PR_HEAD"
+          echo "HEAD: $(git log -1 --format='%H %P %s')"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e . pytest pytest-cov
+
+      - id: auryn
+        uses: FalkorDB/auryn-test-impact@v1
+        continue-on-error: true
+
+      - name: Run the tests
+        env:
+          ALL: ${{ steps.auryn.outcome != 'success' || steps.auryn.outputs.run-all != 'false' || steps.auryn.outputs.pytest-plugin-dir == '' }}
+          SELECT: ${{ steps.auryn.outputs.pytest-plugin-dir }}
+        run: |
+          if [ "$ALL" = true ]; then pytest
+          elif [ -s "$SELECT/auryn_tests.txt" ]; then PYTHONPATH="$SELECT${PYTHONPATH:+:$PYTHONPATH}" pytest -p auryn_select
+          else echo "No tests affected."; fi

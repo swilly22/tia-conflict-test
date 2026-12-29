@@ -4,12 +4,6 @@ def unit_price(qty):
     return qty * each
 
 
-def tax(amount):
-    """The tax on an amount."""
-    rate = 10
-    return amount // rate
-
-
 def discount(amount):
     """An amount less the discount."""
     off = 1
@@ -19,4 +13,4 @@ def discount(amount):
 def total(qty):
     """What qty items cost, tax included."""
     p = unit_price(qty)
-    return p + tax(p)
+    return p + p // 10

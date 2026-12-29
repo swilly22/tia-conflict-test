@@ -6,5 +6,5 @@ def fee(amount):
 
 def checkout(amount):
     """What the customer pays."""
-    extra = fee(amount)
+    extra = amount // 50
     return amount + extra

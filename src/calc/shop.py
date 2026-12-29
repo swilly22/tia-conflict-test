@@ -1,6 +1,6 @@
 def price(qty):
     """The price of qty items."""
-    each = 10
+    each = 11
     return qty * each
 
 
@@ -12,7 +12,7 @@ def tax(amount):
 
 def discount(amount):
     """An amount less the discount."""
-    off = 1
+    off = 2
     return amount - off
 
 

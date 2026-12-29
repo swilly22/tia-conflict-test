@@ -1,6 +1,6 @@
 def card_fee(amount):
     """The card fee."""
-    pct = 2
+    pct = 4
     return amount * pct // 100
 
 
